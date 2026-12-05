@@ -8,9 +8,6 @@ import {
   getUrlStats
 } from "../services/analytics.service.js";
 
-// ==========================================
-// OVERVIEW
-// ==========================================
 
 export const overviewController = async (c: Context) => {
   const stats = await getOverviewStats();
@@ -21,9 +18,6 @@ export const overviewController = async (c: Context) => {
   });
 };
 
-// ==========================================
-// TOP URLS
-// ==========================================
 
 export const topUrlsController = async (c: Context) => {
   const requestedLimit = Number(c.req.query("limit")) || 5;
@@ -42,9 +36,7 @@ export const topUrlsController = async (c: Context) => {
   });
 };
 
-// ==========================================
-// RECENT URLS
-// ==========================================
+
 
 export const recentUrlsController = async (c: Context) => {
   const requestedLimit = Number(c.req.query("limit")) || 5;
@@ -63,9 +55,7 @@ export const recentUrlsController = async (c: Context) => {
   });
 };
 
-// ==========================================
-// INDIVIDUAL URL STATISTICS
-// ==========================================
+
 
 export const urlStatsController = async (c: Context) => {
   const shortCode = c.req.param("shortCode");
