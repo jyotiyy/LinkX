@@ -15,7 +15,7 @@ export const generateQRCodeController = async (c: Context) => {
     });
   }
 
-  // Find the URL
+
   const url = await getUrlByShortCode(shortCode);
 
   if (!url) {
@@ -24,10 +24,10 @@ export const generateQRCodeController = async (c: Context) => {
     });
   }
 
-  // Build the short URL
+
   const shortUrl = `${new URL(c.req.url).origin}/${url.shortCode}`;
 
-  // Generate QR code
+
   const qrCode = await generateQRCode(shortUrl);
 
   return c.json({
