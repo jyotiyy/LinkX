@@ -1,16 +1,13 @@
 import { Prisma } from "../generated/prisma/client.js";
 import { prisma } from "../config/db.js";
 import { generateShortCode } from "../utils/short-code.js";
-// CREATE URL
 
-// CREATE URL WITH AUTOMATIC OR CUSTOM SHORT CODE
 
 export const createUrl = async (
   originalUrl: string,
   customCode?: string
 ) => {
 
-  // CASE 1: USER PROVIDED A CUSTOM CODE
 
   if (customCode) {
     return await prisma.url.create({
@@ -21,7 +18,6 @@ export const createUrl = async (
     });
   }
 
-  // CASE 2: AUTOMATIC SHORT CODE GENERATION
 
   const MAX_ATTEMPTS = 5;
 
@@ -61,8 +57,6 @@ export const createUrl = async (
 };
 
 
-// GET URL BY SHORT CODE
-
 export const getActiveUrlByShortCode = async (
   shortCode: string
 ) => {
@@ -72,24 +66,20 @@ export const getActiveUrlByShortCode = async (
     }
   });
 
-  // URL does not exist
   if (!url) {
     return null;
   }
 
-  // URL has been disabled
   if (!url.isActive) {
     return null;
   }
 
-  // URL has expired
   if (url.expiresAt && url.expiresAt <= new Date()) {
     return null;
   }
 
   return url;
 };
-// GET URL BY SHORT CODE (API DETAILS)
 
 export const getUrlByShortCode = async (
   shortCode: string
@@ -101,7 +91,6 @@ export const getUrlByShortCode = async (
   });
 };
 
-// INCREMENT CLICK COUNT
 
 export const incrementClickCount = async (
   shortCode: string
@@ -134,9 +123,7 @@ export const deleteUrl = async (
     }
   });
 };
-// GET ALL URLS
 
-// GET ALL URLS WITH SEARCH, FILTERING, SORTING AND PAGINATION
 
 export const getAllUrls = async (
   page: number,
@@ -148,10 +135,9 @@ export const getAllUrls = async (
 ) => {
   const skip = (page - 1) * limit;
 
-  // Build database filters
   const where: Prisma.UrlWhereInput = {};
 
-  // Search short code or original URL
+
   if (search) {
     where.OR = [
       {
@@ -169,12 +155,11 @@ export const getAllUrls = async (
     ];
   }
 
-  // Filter by active status
   if (isActive !== undefined) {
     where.isActive = isActive;
   }
 
-  // Fetch records and total count
+
   const [urls, total] = await prisma.$transaction([
     prisma.url.findMany({
       where,
@@ -200,7 +185,7 @@ export const getAllUrls = async (
     }
   };
 };
-// UPDATE URL ACTIVE STATUS
+
 
 export const updateUrlStatus = async (
   shortCode: string,
@@ -215,7 +200,7 @@ export const updateUrlStatus = async (
     }
   });
 };
-// UPDATE ORIGINAL URL
+
 
 export const updateOriginalUrl = async (
   shortCode: string,
@@ -230,7 +215,7 @@ export const updateOriginalUrl = async (
     }
   });
 };
-// UPDATE URL EXPIRATION
+
 
 export const updateUrlExpiration = async (
   shortCode: string,
