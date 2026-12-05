@@ -19,9 +19,7 @@ import {
   normalizeUrl
 } from "../utils/url-validator.js";
 
-// ==================================
-// SHORT CODE VALIDATION HELPER
-// ==================================
+
 
 const getShortCode = (c: Context): string => {
   const shortCode = c.req.param("shortCode");
@@ -35,9 +33,6 @@ const getShortCode = (c: Context): string => {
   return shortCode;
 };
 
-// ==================================
-// REQUEST BODY VALIDATION
-// ==================================
 
 const createUrlSchema = z.object({
   originalUrl: originalUrlSchema,
@@ -62,9 +57,7 @@ const createUrlSchema = z.object({
     )
 });
 
-// ==================================
-// CREATE URL
-// ==================================
+
 
 export const createUrlController = async (c: Context) => {
   const body = await c.req.json();
@@ -114,9 +107,7 @@ export const createUrlController = async (c: Context) => {
   );
 };
 
-// ==================================
-// GET URL
-// ==================================
+
 
 export const getUrlController = async (c: Context) => {
   const shortCode = getShortCode(c);
@@ -135,9 +126,7 @@ export const getUrlController = async (c: Context) => {
   });
 };
 
-// ==================================
-// INCREMENT CLICK COUNT
-// ==================================
+
 
 export const incrementClickController = async (c: Context) => {
   const shortCode = getShortCode(c);
@@ -156,9 +145,6 @@ export const incrementClickController = async (c: Context) => {
   });
 };
 
-// ==================================
-// DELETE URL
-// ==================================
 
 export const deleteUrlController = async (c: Context) => {
   const shortCode = getShortCode(c);
@@ -177,13 +163,11 @@ export const deleteUrlController = async (c: Context) => {
   });
 };
 
-// ==================================
-// GET ALL URLS
-// ==================================
+
 
 export const getAllUrlsController = async (c: Context) => {
 
-  // Pagination
+
   const page = Math.max(
     1,
     Number(c.req.query("page")) || 1
@@ -194,10 +178,10 @@ export const getAllUrlsController = async (c: Context) => {
     Math.max(1, Number(c.req.query("limit")) || 10)
   );
 
-  // Search
+
   const search = c.req.query("search")?.trim();
 
-  // Active status
+
   const activeParam = c.req.query("isActive");
 
   let isActive: boolean | undefined;
@@ -208,7 +192,7 @@ export const getAllUrlsController = async (c: Context) => {
     isActive = false;
   }
 
-  // Sorting
+
   const sortParam = c.req.query("sortBy");
 
   const sortBy =
@@ -238,9 +222,7 @@ export const getAllUrlsController = async (c: Context) => {
   });
 };
 
-// ==================================
-// UPDATE URL STATUS
-// ==================================
+
 
 const updateStatusSchema = z.object({
   isActive: z.boolean()
@@ -282,9 +264,6 @@ export const updateUrlStatusController = async (c: Context) => {
   });
 };
 
-// ==================================
-// UPDATE ORIGINAL URL
-// ==================================
 
 const updateOriginalUrlSchema = z.object({
   originalUrl: originalUrlSchema
@@ -308,7 +287,7 @@ export const updateOriginalUrlController = async (c: Context) => {
     );
   }
 
-  // Normalize validated URL
+ 
   const normalizedUrl = normalizeUrl(
     result.data.originalUrl
   );
@@ -329,10 +308,6 @@ export const updateOriginalUrlController = async (c: Context) => {
     message: "Original URL updated successfully"
   });
 };
-
-// ==================================
-// UPDATE URL EXPIRATION
-// ==================================
 
 const updateExpirationSchema = z.object({
   expiresAt: z.string().datetime().nullable()
