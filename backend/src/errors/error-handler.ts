@@ -7,15 +7,8 @@ import { env } from "../config/env.js";
 
 export const errorHandler: ErrorHandler = (err, c) => {
 
-  // =====================================
-  // 1. LOG ERROR
-  // =====================================
-
   console.error("Backend Error:", err);
 
-  // =====================================
-  // 2. HANDLE HTTP EXCEPTIONS
-  // =====================================
 
   if (err instanceof HTTPException) {
     return c.json(
@@ -29,10 +22,6 @@ export const errorHandler: ErrorHandler = (err, c) => {
       err.status
     );
   }
-
-  // =====================================
-  // 3. HANDLE PRISMA ERRORS
-  // =====================================
 
   if (err instanceof Prisma.PrismaClientKnownRequestError) {
 
@@ -89,9 +78,6 @@ export const errorHandler: ErrorHandler = (err, c) => {
     }
   }
 
-  // =====================================
-  // 4. HANDLE UNKNOWN ERRORS
-  // =====================================
 
   const message =
     err instanceof Error
