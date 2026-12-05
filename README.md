@@ -1,84 +1,87 @@
 # URL Shortener
 
-A scalable full-stack URL shortening and link management platform built with React, TypeScript, Hono, PostgreSQL, Prisma, and Redis.
+A full-stack URL shortening and link management application built using React, TypeScript, Hono, PostgreSQL, and Prisma.
 
-Beyond basic URL shortening, the application provides secure authentication, custom aliases, link management, click analytics, and optimized redirection.
+The application enables users to create shortened URLs, manage existing links, generate QR codes, and track link activity through a structured backend architecture.
 
-## Key Features
+## Features
 
-- Short URL generation with collision handling.
-- Custom aliases and link expiration.
-- JWT-based authentication and protected routes.
-- User-specific URL management.
-- Click tracking and analytics dashboard.
-- Redis caching for faster redirection.
-- Zod-based request validation.
-- Rate limiting and security controls.
+- Short URL generation with unique short codes.
+- Custom short aliases.
+- URL expiration and status management.
+- Edit and delete shortened URLs.
 - QR code generation.
+- Click tracking and analytics.
+- RESTful API architecture.
+- Input validation and centralized error handling.
 - Unit and integration testing.
+- Responsive dashboard interface.
 
 ## Tech Stack
 
 | Layer | Technologies |
 |---|---|
 | Frontend | React, TypeScript, Vite, Tailwind CSS |
-| Backend | Node.js, Hono, TypeScript, REST APIs |
-| Database | PostgreSQL, Prisma ORM |
-| Authentication | JWT, bcrypt |
-| Caching | Redis |
+| Backend | Node.js, Hono, TypeScript |
+| Database | PostgreSQL |
+| ORM | Prisma |
 | Validation | Zod |
+| QR Generation | qrcode |
 | Testing | Vitest |
-| Deployment | Vercel, Cloudflare / Node-compatible hosting |
+| Deployment | Vercel, Node-compatible backend hosting |
 
-## System Architecture
+## Architecture
 
 ```mermaid
 flowchart TD
-    A["React Frontend"] --> B["Hono REST API"]
-    B --> C["Authentication & Validation"]
-    C --> D["Controllers & Services"]
-    D --> E["Prisma ORM"]
-    E --> F[("PostgreSQL")]
+    A["React + TypeScript Frontend"]
+    B["Hono REST API"]
+    C["Routes & Middleware"]
+    D["Controllers"]
+    E["Service Layer"]
+    F["Prisma ORM"]
+    G[("PostgreSQL")]
+    H["QR Code Generation"]
+    I["Redirect Handler"]
+    J["Click Analytics"]
 
-    B --> G["Redirect Handler"]
-    G --> H[("Redis Cache")]
-    H -->|Cache Miss| E
-    G --> I["Click Analytics"]
-    I --> F
-    G --> J["HTTP Redirect"]
-    J --> K["Original Destination"]
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E --> F
+    F --> G
+    E --> H
+    A --> I
+    I --> E
+    I --> J
+    J --> G
 ```
 
 ## What Makes It Different?
 
-Unlike basic URL shorteners, this project combines:
+Unlike a basic URL shortener, this project focuses on structured backend engineering and link lifecycle management.
 
-- **Performance:** Redis caching and optimized database lookups.
-- **Security:** JWT authentication, password hashing, validation, and rate limiting.
-- **Analytics:** Click tracking and time-based usage insights.
-- **Link Management:** Custom aliases, expiration, and ownership-based access.
-- **Maintainability:** Modular backend architecture with separated routes, controllers, and services.
+- **Reliable Short-Code Generation:** Unique identifiers with collision handling.
+- **Link Management:** Custom aliases, expiration, editing, and status control.
+- **QR Code Integration:** Generate QR codes for shortened URLs.
+- **Analytics:** Track link engagement and click activity.
+- **Modular Architecture:** Separation of routes, controllers, services, and database operations.
+- **Error Handling:** Centralized exception handling and request validation.
 
-## Core Database Models
+## Database Design
 
 ```mermaid
 erDiagram
-    USER ||--o{ URL : owns
     URL ||--o{ CLICK_EVENT : tracks
-
-    USER {
-        string id PK
-        string email UK
-        string passwordHash
-    }
 
     URL {
         string id PK
         string shortCode UK
         string originalUrl
-        string userId FK
         datetime expiresAt
         boolean isActive
+        datetime createdAt
     }
 
     CLICK_EVENT {
@@ -90,34 +93,26 @@ erDiagram
     }
 ```
 
-## Redirection Workflow
+## Core Workflow
 
-1. User accesses a shortened URL.
-2. Backend checks Redis for the short-code mapping.
-3. On a cache miss, PostgreSQL is queried.
-4. URL validity and expiration are checked.
-5. Click analytics are processed.
-6. Browser receives an HTTP redirect to the original destination.
-
-## Engineering Concepts Demonstrated
-
-- REST API design and middleware.
-- Database modeling and relational constraints.
-- Short-code generation and collision handling.
-- Authentication and authorization.
-- Cache-aside architecture.
-- Asynchronous event processing.
-- API testing and error handling.
-- Production deployment and scalability.
+1. User submits a destination URL.
+2. Backend validates the request.
+3. A unique short code is generated.
+4. URL mapping is stored in PostgreSQL through Prisma.
+5. Application returns the shortened URL.
+6. Visitors access the short URL and are redirected to its destination.
+7. Click activity is recorded for analytics.
 
 ## Deployment
 
 - Frontend: Vercel
-- Backend: Cloudflare / Node-compatible hosting
+- Backend: Node-compatible hosting
 - Database: Managed PostgreSQL
-- Cache: Managed Redis
 
+## Engineering Concepts
+
+REST API design, TypeScript, database modeling, Prisma ORM, collision handling, middleware, request validation, QR code generation, HTTP redirection, analytics, and integration testing.
 
 ---
 
-**Built to demonstrate full-stack development, backend architecture, database design, performance optimization, and production-oriented engineering.**
+**Focus:** Building a maintainable full-stack application with reliable URL resolution, link management, and structured backend architecture.
