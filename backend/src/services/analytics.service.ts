@@ -1,8 +1,5 @@
 import { prisma } from "../config/db.js";
 
-// ==========================================
-// OVERALL ANALYTICS
-// ==========================================
 
 export const getOverviewStats = async () => {
   const [
@@ -40,9 +37,7 @@ export const getOverviewStats = async () => {
   };
 };
 
-// ==========================================
-// TOP CLICKED URLS
-// ==========================================
+
 
 export const getTopUrls = async (limit: number) => {
   return await prisma.url.findMany({
@@ -60,9 +55,7 @@ export const getTopUrls = async (limit: number) => {
   });
 };
 
-// ==========================================
-// RECENTLY CREATED URLS
-// ==========================================
+
 
 export const getRecentUrls = async (limit: number) => {
   return await prisma.url.findMany({
@@ -79,9 +72,7 @@ export const getRecentUrls = async (limit: number) => {
   });
 };
 
-// ==========================================
-// INDIVIDUAL URL ANALYTICS
-// ==========================================
+
 
 export const getUrlStats = async (shortCode: string) => {
   return await prisma.url.findUnique({
