@@ -1,4 +1,3 @@
-
 import { Hono } from "hono";
 import { swaggerUI } from "@hono/swagger-ui";
 
@@ -12,6 +11,7 @@ import { responseMiddleware } from "./middleware/response.middleware.js";
 import { errorHandler } from "./errors/error-handler.js";
 import { securityMiddleware } from "./middleware/security.middleware.js";
 import { corsMiddleware } from "./middleware/cors.middleware.js";
+
 const app = new Hono();
 
 app.onError(errorHandler);
@@ -23,25 +23,13 @@ app.use("*", loggerMiddleware);
 app.use("*", responseMiddleware);
 app.use("/api/*", bodyLimitMiddleware);
 
-// ========================================
-// 3. ROOT ROUTE
-// ========================================
-
 app.get("/", (c) => {
   return c.text("URL Shortener Backend is Running!");
 });
 
-// ========================================
-// 4. OPENAPI DOCUMENTATION
-// ========================================
-
 app.get("/openapi.json", (c) => {
   return c.json(openApiDocument);
 });
-
-// ========================================
-// 5. SWAGGER UI
-// ========================================
 
 app.get(
   "/docs",
@@ -50,15 +38,7 @@ app.get(
   })
 );
 
-// ========================================
-// 6. APPLICATION ROUTES
-// ========================================
-
 app.route("/", routes);
-
-// ========================================
-// 7. NOT FOUND HANDLER
-// ========================================
 
 app.notFound((c) => {
   return c.json(
@@ -72,5 +52,4 @@ app.notFound((c) => {
   );
 });
 
-// Export app for server and tests
 export default app;
