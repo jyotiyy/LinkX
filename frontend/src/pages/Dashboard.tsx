@@ -27,10 +27,6 @@ import {
 import type { Url } from "../types/url.types";
 
 function Dashboard() {
-  // ========================================
-  // 1. STATE
-  // ========================================
-
   const [urls, setUrls] = useState<Url[]>([]);
 
   const [loading, setLoading] = useState(true);
@@ -48,10 +44,6 @@ function Dashboard() {
 
   const pageSize = 5;
 
-  // ========================================
-  // 2. HELPER FUNCTIONS
-  // ========================================
-
   const clearMessages = () => {
     setApiError("");
     setSuccessMessage("");
@@ -64,10 +56,6 @@ function Dashboard() {
 
     return fallback;
   };
-
-  // ========================================
-  // 3. FETCH URLS FROM BACKEND
-  // ========================================
 
   const loadUrls = async () => {
     const data = await getAllUrls();
@@ -95,14 +83,9 @@ function Dashboard() {
     initializeDashboard();
   }, []);
 
-  // ========================================
-  // 4. SEARCH, FILTER AND SORT
-  // ========================================
-
   const filteredUrls = useMemo(() => {
     let result = [...urls];
 
-    // Search
     if (search.trim()) {
       const query = search.toLowerCase().trim();
 
@@ -113,7 +96,6 @@ function Dashboard() {
       );
     }
 
-    // Status filter
     if (status !== "all") {
       const isActive = status === "true";
 
@@ -122,7 +104,6 @@ function Dashboard() {
       );
     }
 
-    // Sorting
     result.sort((a, b) => {
       let comparison = 0;
 
@@ -140,10 +121,6 @@ function Dashboard() {
     return result;
   }, [urls, search, status, sortBy, order]);
 
-  // ========================================
-  // 5. PAGINATION
-  // ========================================
-
   const totalPages = Math.max(
     1,
     Math.ceil(filteredUrls.length / pageSize)
@@ -155,10 +132,6 @@ function Dashboard() {
     (safePage - 1) * pageSize,
     safePage * pageSize
   );
-
-  // ========================================
-  // 6. FILTER HANDLERS
-  // ========================================
 
   const handleSearchChange = (value: string) => {
     setSearch(value);
@@ -184,10 +157,6 @@ function Dashboard() {
     clearMessages();
   };
 
-  // ========================================
-  // 7. REFRESH AFTER A SUCCESSFUL ACTION
-  // ========================================
-
   const refreshAfterAction = async (action: string) => {
     try {
       await loadUrls();
@@ -199,10 +168,6 @@ function Dashboard() {
       );
     }
   };
-
-  // ========================================
-  // 8. CREATE URL
-  // ========================================
 
   const handleCreate = async (
     originalUrl: string,
@@ -231,10 +196,6 @@ function Dashboard() {
       );
     }
   };
-
-  // ========================================
-  // 9. TOGGLE URL STATUS
-  // ========================================
 
   const handleToggleStatus = async (id: string) => {
     if (actionLoading) return;
@@ -268,10 +229,6 @@ function Dashboard() {
     }
   };
 
-  // ========================================
-  // 10. DELETE URL
-  // ========================================
-
   const handleDelete = async (id: string) => {
     if (actionLoading) return;
 
@@ -298,10 +255,6 @@ function Dashboard() {
       setActionLoading(false);
     }
   };
-
-  // ========================================
-  // 11. EDIT DESTINATION
-  // ========================================
 
   const handleEditDestination = async (
     id: string,
@@ -336,31 +289,19 @@ function Dashboard() {
     }
   };
 
-  // ========================================
-  // 12. DASHBOARD STATISTICS
-  // ========================================
-
   const totalClicks = urls.reduce(
     (total, url) => total + url.clickCount,
     0
   );
 
-  // ========================================
-  // 13. UI
-  // ========================================
-
   return (
     <div className="min-h-screen bg-slate-950">
-
       <Navbar />
 
       <main
-  id="dashboard"
-  className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 sm:py-10"
->
-
-        {/* Dashboard heading */}
-
+        id="dashboard"
+        className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 sm:py-10"
+      >
         <div className="mb-10">
           <h1 className="text-3xl font-bold text-white">
             Dashboard
@@ -371,10 +312,7 @@ function Dashboard() {
           </p>
         </div>
 
-        {/* Statistics */}
-
         <div className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-
           <StatCard
             title="Total URLs"
             value={String(urls.length)}
@@ -390,24 +328,18 @@ function Dashboard() {
           />
 
           <StatCard
-  title="QR Available"
-  value={String(urls.length)}
-  description="URLs that can generate QR codes"
-  icon={QrCode}
-/>
-
+            title="QR Available"
+            value={String(urls.length)}
+            description="URLs that can generate QR codes"
+            icon={QrCode}
+          />
         </div>
-
-        {/* URL creation form */}
 
         <div className="mb-12 max-w-3xl">
           <UrlForm onCreate={handleCreate} />
         </div>
 
-        {/* URL management */}
-
         <section id="urls">
-
           <div className="mb-5">
             <h2 className="text-xl font-semibold text-white">
               Your URLs
@@ -417,8 +349,6 @@ function Dashboard() {
               View and manage your shortened links.
             </p>
           </div>
-
-          {/* Feedback messages */}
 
           {apiError && (
             <Alert
@@ -436,8 +366,6 @@ function Dashboard() {
             />
           )}
 
-          {/* Filters */}
-
           <UrlFilters
             search={search}
             status={status}
@@ -449,13 +377,9 @@ function Dashboard() {
             onOrderChange={handleOrderChange}
           />
 
-          {/* Loading */}
-
           {loading && (
             <Loading message="Loading your URLs..." />
           )}
-
-          {/* URL table */}
 
           {!loading && (
             <UrlTable
@@ -466,8 +390,6 @@ function Dashboard() {
             />
           )}
 
-          {/* Pagination */}
-
           {!loading && (
             <Pagination
               currentPage={safePage}
@@ -477,9 +399,7 @@ function Dashboard() {
               onPageChange={setCurrentPage}
             />
           )}
-
         </section>
-
       </main>
     </div>
   );
