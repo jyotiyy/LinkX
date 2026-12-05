@@ -2,7 +2,7 @@
 import type { Context } from "hono";
 import { prisma } from "../config/db.js";
 
-// Basic application health check
+
 export const healthController = (c: Context) => {
   return c.json(
     {
@@ -15,7 +15,7 @@ export const healthController = (c: Context) => {
   );
 };
 
-// Database connectivity health check
+
 export const databaseHealthController = async (c: Context) => {
   try {
     await prisma.$queryRaw`SELECT 1`;
